@@ -10,8 +10,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 errors, warns = [], []
-err = lambda m: errors.append(m)
-warn = lambda m: warns.append(m)
+
+
+def err(msg):
+    errors.append(msg)
+
+
+def warn(msg):
+    warns.append(msg)
 
 
 def frontmatter(path):

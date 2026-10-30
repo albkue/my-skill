@@ -1,2 +1,3 @@
 # personal usage data, local only
 docs/usage-log.md
+__pycache__/
