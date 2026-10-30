@@ -40,6 +40,7 @@ Detect or confirm before starting (ask at most what is genuinely needed):
 8. List edge cases and the tests each consumer/reviewer should expect.
 
 ## Adaptation rules
+- Endpoint that fronts a pipeline (search, ML inference, async job, indexing): design the flow behind the contract too, not only the HTTP surface: processing steps, how results are deduplicated and ordered, how model/index versions are pinned and returned, and how freshness or deletions are handled. A contract-only answer for such an endpoint is incomplete.
 
 - Web/mobile consumer APIs: cursor pagination + full error envelope; internal admin tools: simpler versioning but unchanged authz discipline.
 - ML/vision endpoints (image upload / search jobs): prefer async 202 + job-resource or streaming responses; never expose model internals or raw index artifacts.

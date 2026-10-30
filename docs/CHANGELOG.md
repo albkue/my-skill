@@ -6,6 +6,16 @@ All documented plugin changes. Newest first. Format: version — date — Added 
 
 (none — ready for next change)
 
+## 1.10.2 — 2026-10-30
+
+**Changed** (from round 2 of the blind A/B test)
+- `api-design`: an endpoint that fronts a pipeline (search/inference/async) must also design the flow behind the contract (steps, dedupe, version pinning, freshness). Round 2 lost T2 because it returned a contract with no retrieval flow.
+- Output style: context, rules and markers are applied silently; no opening "context assumed" line and no plugin jargon (`[REP]`, "thesis rules") in answers. Round 2 still leaked these in 3 of 4 answers.
+
+**Test results** (4 tasks, plain vs plugin, blind judge, max 40 per task)
+- Before 1.10.1: plugin 121 vs plain 128; plugin answers 1.7-2.3x longer.
+- After 1.10.1: plugin 131 vs plain 130; plugin answers 1.0-1.2x longer. Plugin won T1 and T3, tied T4, lost T2.
+
 ## 1.10.1 — 2026-10-30
 
 **Changed** (from a blind A/B test: 4 tasks, with vs without the plugin, scored by a separate judge)
