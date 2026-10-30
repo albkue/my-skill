@@ -1,7 +1,7 @@
 ---
 name: backend-deployment
 description: Prepare safe backend deployments. Use when planning Docker packaging, CI/CD pipelines, environment configuration, database migrations, release/rollout strategies (blue-green, canary, rolling), pre-deployment checklists, monitoring/alerting setup, rollback plans, or incident response for a backend service. Do NOT use for writing the release notes (internship-communication), reviewing the deploy scripts' code (backend-code-review), or debugging a failed deployment in flight (backend-debugging).
-version: 1.1.0
+version: 1.2.0
 author: Sothy Eng
 ---
 
@@ -47,22 +47,8 @@ Detect or confirm before starting (ask at most what is genuinely needed):
 - Personal/thesis deployments: free tiers and simplified checklists are fine, but data-changing steps still require backup + rollback.
 - Internship/team releases: adopt the team's existing release process when known instead of proposing a parallel one.
 
-## Inputs needed
-- Deployment target and method: Docker/Kubernetes/VM/platform-as-a-service; how the team currently deploys.
-- Environment(s): staging, production; promotion path.
-- Tech stack and runtime (Spring Boot/FastAPI/Go), config approach (env vars, secret store).
-- Database changes: new migrations? destructive columns? data backfill?
-- Rollout method available: rolling, blue-green, canary, feature flags.
-- Who deploys and when (business hours constraint? on-call?).
-
-## Output contract
-- **Change summary** — what ships and why.
-- **Risk assessment** — ranked failure modes with likelihood and blast radius.
-- **Pre-deployment checklist** — checked actions (tests, migrations verified, config, secrets, backup).
-- **Deployment steps** — ordered, copy-pasteable where possible.
-- **Verification steps** — health checks + smoke tests post-deploy.
-- **Rollback plan** — exact steps, data handling, decision criteria for triggering it.
-- **Monitoring checklist** — metrics/logs/alerts specific to this change.
+## Output
+Follow the profile's Output style: answer first, include only what the request needs, show runnable code or config for the key step. Do not pad with unrequested drafts, question lists, or outlines.
 
 ## Rules and constraints
 - Never recommend deploying untested or unreviewed database migrations; forward-test on staging with production-like data volume first.
@@ -77,12 +63,6 @@ Detect or confirm before starting (ask at most what is genuinely needed):
 - [ ] Rollback plan is concrete: artifact, data handling, trigger criteria.
 - [ ] Destructive migrations converted to expand-contract where possible.
 - [ ] Post-launch validation checkpoints defined (+1h / +24h / +48h).
-
-## Examples
-1. **Request:** "We're adding a `status` column to orders and deploying next week."
-   **Behavior:** Flag destructive risk, propose expand-contract (nullable column + backfill + later `NOT NULL` in a separate release), checklist (tested migration on prod-like data size, backup), steps, rollback (drop column if pre-geo, or revert code reading it), monitoring for query-plan changes.
-2. **Request:** "First Kafka consumer going to prod — what do I need?"
-   **Behavior:** Ask about cluster access, deployment infra, and on-call setup. Checklist: consumer group config, DLQ, lag alerting, idempotency, startup behavior on missing topics, feature-flagged consumption, rollback = disable + retain offsets, monitoring checklist.
 
 ## Lessons learned
 

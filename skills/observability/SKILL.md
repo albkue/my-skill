@@ -1,7 +1,7 @@
 ---
 name: observability
 description: Instrument and monitor running backend services for production readiness. Use when adding or reviewing logs, metrics, dashboards, alerts, SLOs/error budgets, health checks, tracing, or day-2 runbooks for a service - e.g. "what metrics should this Kafka consumer expose", "design alerts for our orders API", "is this SLO healthy", "write a runbook for consumer lag". Do NOT use for pre-launch deployment planning (backend-deployment) or root-cause analysis of an active incident (backend-debugging).
-version: 1.0.0
+version: 1.1.0
 author: Sothy Eng
 ---
 
@@ -45,21 +45,8 @@ Detect or confirm before starting (ask at most what is genuinely needed):
 - Alert volume scales to team reality: no paging targets for hours nobody is on-call.
 - Same golden-signals-first discipline for any service type (API, consumer, pipeline).
 
-## Inputs needed
-- The service/component and what user-facing thing it protects (orders, search, exports).
-- Stack and where it runs (Spring Boot/FastAPI/Go; Docker/K8s/VM; PostgreSQL/Redis/Kafka).
-- Existing tooling if any: Prometheus/Grafana, CloudWatch, Datadog, ELK — never invent their tooling; ask.
-- Known failure modes or past incidents worth guarding against.
-- Who is paged (on-call reality: is anyone truly on-call at a startup/small team?).
-
-## Output contract
-- **Service surface** — user journeys and what protects them.
-- **Metrics/instrumentation plan** — service → tools with names and labels (flag cardinality risk).
-- **Dashboard wire-up** — described per row: journey, panels, layout logic.
-- **Alert catalog** — table: alert, metric + threshold + duration, severity, action link.
-- **SLO proposal** — journeys, targets, error budget, review cadence (only when asked or applicable).
-- **Runbook draft** — table of alert → meaning → checks → actions → escalation.
-- **Gaps and risks** — blind spots that remain (e.g., no trace stack, sampling too thin).
+## Output
+Follow the profile's Output style: answer first, include only what the request needs, show runnable code or config for the key step. Do not pad with unrequested drafts, question lists, or outlines.
 
 ## Rules and constraints
 - Symptom alerts (user-visible pain) come before cause alerts (CPU, restarts); if list gets long, cut, don't add noise.
@@ -75,12 +62,6 @@ Detect or confirm before starting (ask at most what is genuinely needed):
 - [ ] Metric labels avoid cardinality explosion.
 - [ ] Runbook covers: alert -> meaning -> first checks -> action -> escalation.
 - [ ] Monitoring stack confirmed with Sothy; remaining blind spots listed.
-
-## Examples
-1. **Request:** "What metrics and alerts do we need for our new Kafka consumer writing to Postgres?"
-   **Behavior:** Golden signals for the write path (consumer lag, poll-vs-process rate, DB insert latency/error rate, DLQ offset growth), concrete metric names with labels, lag-based page alert with `for` window, dashboard rows, runbook table starting with `kafka-consumer-groups --describe`. Ask which alerting tool they use before writing config.
-2. **Request:** "Write a runbook for the 500s-spike alert."
-   **Behavior:** One page: what it means (likely causes in one line), first three read-only checks with exact queries/commands, decision tree (new deploy → rollback; DB errors → check pool/lock metrics), escalation owner placeholder. Output applies this skill's runbook-table format.
 
 ## Lessons learned
 

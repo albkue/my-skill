@@ -1,7 +1,7 @@
 ---
 name: api-design
 description: Design clean, consistent, production-ready REST APIs and service contracts. Use when designing new endpoints or microservices, defining request/response schemas, choosing HTTP methods and status codes, specifying pagination/filtering/error handling, deciding auth/idempotency/rate limiting/versioning, or producing OpenAPI documentation. Do NOT use for debugging a failing endpoint (backend-debugging), reviewing existing API code (backend-code-review), or internship task implementation (software-internship) - design the contract here first, then route implementation to the right skill.
-version: 1.0.0
+version: 1.1.0
 author: Sothy Eng
 ---
 
@@ -46,22 +46,8 @@ Detect or confirm before starting (ask at most what is genuinely needed):
 - ML/vision endpoints (image upload / search jobs): prefer async 202 + job-resource or streaming responses; never expose model internals or raw index artifacts.
 - Internship or team APIs: mirror the team's existing naming/envelope conventions instead of these defaults when they differ; say which won and why.
 
-## Inputs needed
-- The business capability in one or two sentences.
-- Who consumes the API (frontend, mobile, partner, internal service).
-- Existing conventions (if any) from the codebase or team.
-- Whether the API is public, partner-facing, or internal.
-- Any non-functional constraints: expected traffic, latency targets, consistency needs.
-
-## Output contract
-- **API goal** — capability + consumers.
-- **Resource model** — resources, relationships, ownership.
-- **Endpoint table** — method, path, purpose, auth, params, notes.
-- **Example requests and responses** — JSON for the happy path and one representative endpoint set.
-- **Error responses** — standard error body shape + status code usage table.
-- **Security and validation rules** — auth, permission model, input validation, rate limiting, idempotency.
-- **OpenAPI YAML** — only if requested.
-- **Edge cases and tests** — short list.
+## Output
+Follow the profile's Output style: answer first, include only what the request needs, show runnable code or config for the key step. Do not pad with unrequested drafts, question lists, or outlines.
 
 ## Rules and constraints
 - Use consistent naming (plural nouns, kebab-case paths, camelCase JSON fields unless an existing convention differs) and conventional HTTP semantics; 4xx = client mistake, 5xx = server mistake, never 200 for errors.
@@ -76,12 +62,6 @@ Detect or confirm before starting (ask at most what is genuinely needed):
 - [ ] No internal schema or DB details leak into examples.
 - [ ] Breaking changes flagged with migration notes.
 - [ ] Examples are copy-pasteable, realistic JSON.
-
-## Examples
-1. **Request:** "Design the API for managing car-kit bundles in an internal admin tool."
-   **Behavior:** Clarify admin vs. customer consumers. Produce a resource model (bundles, bundle items, SKUs), endpoint table, JSON examples, error shape, permission notes, and edge cases (bundle with discontinued part, concurrent edits).
-2. **Request:** "Our mobile team needs an orders endpoint supporting status filter and cursor pagination."
-   **Behavior:** Design `GET /v1/orders?status=shipped&cursor=...&limit=...`, define response envelope and cursor semantics, idempotent webhook for status updates if relevant, OpenAPI YAML on request, and flag pagination-strategy change as breaking if replacing page numbers.
 
 ## Lessons learned
 

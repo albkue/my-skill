@@ -1,7 +1,7 @@
 ---
 name: car-part-retrieval
 description: Support Sothy Eng's final-year project - an intelligent car-part image retrieval system. Use for project scope/user stories/architecture, car-part image datasets (collection, cleaning, labeling, splitting), image embeddings (classical CV, CNN/metric.learning, multimodal CLIP-style), vector databases and similarity search, model selection/fine-tuning/evaluation, search API and indexing pipeline, admin functionality, and technical documentation or diagrams for the system. Do NOT use for thesis chapters and academic writing (thesis-helper), backend-job work, or interview prep - but evaluation results from this project can be routed to interview-prep as material.
-version: 1.0.0
+version: 1.1.0
 author: Sothy Eng
 ---
 
@@ -48,20 +48,8 @@ Detect or confirm before starting (ask at most what is genuinely needed):
 - Post-graduation: the same skill serves personal products built on the system or learning experiments; route thesis-only content to `thesis-helper` once the profile updates.
 - Free/open tools and GPU-optional paths remain the default unless the profile says otherwise.
 
-## Inputs needed
-- Current project stage (idea / data collection / model / retrieval / API / evaluation / writing).
-- Available data: what exists, format, size, licensing status.
-- Stack: languages, frameworks, GPU availability, vector DB preference if any.
-- Target car-part categories (engine parts? body panels? filter types? granularity?).
-- Evaluation requirements: university expectations, deliverable list, deadline.
-
-## Output contract
-- **Current stage assessment** — where the project stands, what's ready, what's missing.
-- **Recommended architecture** — diagram (Mermaid or ASCII) of the layer relevant to the request.
-- **Concrete next steps** — ordered, small, end with something runnable.
-- **Code, schema, or experiment design** — as requested.
-- **Evaluation plan** — metrics, protocol, expected-effort/expected-result table.
-- **Risks and limitations** — data license issues, class imbalance, domain gap, GPU constraints, scope creep.
+## Output
+Follow the profile's Output style: answer first, include only what the request needs, show runnable code or config for the key step. Do not pad with unrequested drafts, question lists, or outlines.
 
 ## Rules and constraints
 - Do not assume Sothy already has a labeled dataset; always start from what actually exists.
@@ -78,12 +66,6 @@ Detect or confirm before starting (ask at most what is genuinely needed):
 - [ ] Metrics have a stated ground-truth protocol and seeded config.
 - [ ] Output ends with something runnable today.
 - [ ] All quoted numbers come from Sothy, restated exactly.
-
-## Examples
-1. **Request:** "Design an image embedding and vector search pipeline for retrieving car parts from an uploaded photo."
-   **Behavior:** Assess stage; propose architecture diagram (upload → preprocess → embedding model → vector DB (HNSW) → top-K + optional re-rank → results); recommend starting with pretrained ResNet/CLIP embeddings + FAISS baseline, pgvector if Postgres-only; define indexing pipeline, metadata schema, and Precision@K/MRR/latency evaluation; list next runnable steps.
-2. **Request:** "My labels are messy — parts have many spellings and nested categories."
-   **Behavior:** Propose a canonical label taxonomy (category → subcategory → part name), a normalization mapping, dedup/consistency checks, split strategy avoiding leakage of near-duplicate part photos, and quality metrics (label audit sample, inter-checklist). Output format applied.
 
 ## Lessons learned
 

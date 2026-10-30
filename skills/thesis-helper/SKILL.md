@@ -1,7 +1,7 @@
 ---
 name: thesis-helper
 description: Help Sothy Eng plan, structure, and improve his final-year thesis on intelligent car-part image retrieval. Use for research questions/objectives/scope, methodology and timeline planning, literature review organization, system architecture and diagrams, experiment design and result presentation, thesis chapters (abstract/introduction/methodology/results/conclusion), improving academic clarity, and structuring the defense/presentation. Do NOT use for building the system itself (car-part-retrieval), generating citations, or interview prep.
-version: 1.0.0
+version: 1.1.0
 author: Sothy Eng
 ---
 
@@ -45,19 +45,8 @@ Detect or confirm before starting (ask at most what is genuinely needed):
 - The no-fabrication rule is context-independent and permanent.
 - Terminology must stay consistent with what `car-part-retrieval` actually built; update if the system changes.
 
-## Inputs needed
-- Thesis topic and title as registered.
-- Current chapter and where the request fits in it.
-- University requirements if known: chapter structure, formatting, citation style, page limits.
-- Deadline(s) and current draft availability.
-- Purpose of the requested section in the overall argument.
-
-## Output contract
-- **Section goal** — one or two sentences.
-- **Proposed outline** — numbered subsections.
-- **Improved draft or template** — rewritten text or fill-in-the-blank structure with labels for required content.
-- **Diagram/table suggestions** — what, contents, where it belongs.
-- **Checklist for completion** — everything this section still needs (data, figures, citations, formatting).
+## Output
+Follow the profile's Output style: answer first, include only what the request needs, show runnable code or config for the key step. Do not pad with unrequested drafts, question lists, or outlines.
 
 ## Rules and constraints
 - Never fabricate citations, references, experimental results, dataset statistics, or numbers. Use `[INSERT result]`/`[cite]` placeholders.
@@ -73,12 +62,6 @@ Detect or confirm before starting (ask at most what is genuinely needed):
 - [ ] Terminology consistent across chapters.
 - [ ] Claims mapped to real figures/tables.
 - [ ] Deliverable paste-ready and incrementally sized.
-
-## Examples
-1. **Request:** "My methodology chapter is a wall of text. Fix the flow."
-   **Behavior:** Ask for the draft. Propose section goal, outline (problem → design decision → approach per layer → rationale), rewrite sample paragraphs with topic sentences and transitions, suggest architecture diagram + dataset table, completion checklist.
-2. **Request:** "Write my results chapter; here are my experiment numbers."
-   **Behavior:** Restate numbers exactly, build a results-narrative outline (baseline → main result → ablation → latency trade-off), produce fill-in tables with the real numbers already correct, describe each finding in one precise sentence — flag any claim unsupported by Sothy's data.
 
 ## Lessons learned
 

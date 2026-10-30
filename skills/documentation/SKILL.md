@@ -1,7 +1,7 @@
 ---
 name: documentation
 description: Write and maintain technical documentation grounded in real code - READMEs, setup guides, architecture overviews, API docs, environment-variable references, runbooks, ADRs, contribution guides, and changelogs. Use when the user asks to document a service, project, or feature, create a README, write an architecture decision record, or says documentation is missing or out of date. Do NOT use for academic thesis writing (thesis-helper), internship messages (internship-communication), or API contract design itself (api-design - document the decided contract here).
-version: 1.0.0
+version: 1.1.0
 author: Sothy Eng
 ---
 
@@ -41,17 +41,8 @@ Detect or confirm before starting (ask at most what is genuinely needed):
 - Doc set scales with repo size: single README for small projects; add docs/ (adr/, runbooks) only when they earn their space.
 - Every rule here is repo-type-agnostic - verify-against-code applies whether the repo is a job service, internship project, or thesis pipeline.
 
-## Inputs needed
-- The code, config, or diff to document (real files beat memory; read them before writing).
-- Audience and purpose: new contributor, operator, API consumer, future self.
-- Which docs already exist and where, so they are updated rather than duplicated.
-- Any house style (tone, heading style) already present in the target repo.
-
-## Output contract
-- **Doc type + location** — what artifact, which file path, created vs updated.
-- **Document** — ready-to-paste content.
-- **Verified vs assumptions** — what was checked against code; what needs Sothy to confirm.
-- **Follow-ups** — stale docs found en route that should be updated next.
+## Output
+Follow the profile's Output style: answer first, include only what the request needs, show runnable code or config for the key step. Do not pad with unrequested drafts, question lists, or outlines.
 
 ## Rules and constraints
 - Never document behavior the code doesn't show; if the intent differs from the implementation, flag the mismatch instead of papering over it.
@@ -66,12 +57,6 @@ Detect or confirm before starting (ask at most what is genuinely needed):
 - [ ] Unknowns marked [TO VERIFY], never guessed.
 - [ ] No secrets - placeholders with secret-store pointers.
 - [ ] Location recommendation + follow-up stale docs noted.
-
-## Examples
-1. **Request:** "Write a README for our retrieval API so my supervisor can run it."
-   **Behavior:** Read the repo structure and config files; produce README with: what it does, prerequisites, exact setup commands (copied from real scripts/requirements), env var table with `[TO VERIFY]` for unknown values, a run example, and a project structure sketch. List follow-ups for stale docs found.
-2. **Request:** "We switched from page-number to cursor pagination — write an ADR."
-   **Behavior:** One-page ADR: context (inconsistent ordering under concurrent writes), decision (cursor tokens over pages), consequences (clients must migrate; no random page access), alternatives rejected (offsets, keyset-lite). Path suggestion `docs/adr/0003-cursor-pagination.md`.
 
 ## Lessons learned
 

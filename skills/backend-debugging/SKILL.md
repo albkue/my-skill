@@ -1,7 +1,7 @@
 ---
 name: backend-debugging
 description: Debug backend issues systematically - root-cause analysis before fixes. Use when a backend system is failing or misbehaving - HTTP errors, database errors, Kafka issues (lag, rebalances, serialization), Redis issues, authentication failures, high latency, memory pressure, race conditions, or deployment failures. Do NOT use for design-time API decisions (api-design), code review of a working PR (backend-code-review), or general feature work (backend-job / software-internship). If the incident belongs to the backend part-time job vs. the internship and it matters, ask which context first.
-version: 1.1.0
+version: 1.2.0
 author: Sothy Eng
 ---
 
@@ -43,20 +43,8 @@ Detect or confirm before starting (ask at most what is genuinely needed):
 - ML/CV pipeline failures: add data-shape and experiment-config checks to the hypothesis list.
 - Personal/thesis environments: cheaper instrumentation is fine, but the hypothesis-rank-confirm discipline stays identical.
 
-## Inputs needed
-- Exact error message / log excerpts (redacted), stack traces, HTTP status.
-- Endpoint, service, and environment (local/staging/prod), and when it started.
-- Frequency, blast radius, and recent changes (deploy, config, migration, traffic).
-- Infrastructure facts known so far: DB engine and version, Kafka setup, Redis mode, deployment target.
-
-## Output contract
-- **Symptoms** — what is observed, where, since when.
-- **Possible causes** — ranked, with expected confirming evidence.
-- **Diagnostic steps** — concrete commands/queries per cause, ordered cheapest-first.
-- **Likely root cause** — stated, or explicitly "not yet confirmed, best current hypothesis".
-- **Fix** — concrete change(s), smallest first.
-- **Prevention** — code/test/checklist changes that stop recurrence.
-- **Monitoring or alerting suggestions** — specific metric/log/threshold ideas.
+## Output
+Follow the profile's Output style: answer first, include only what the request needs, show runnable code or config for the key step. Do not pad with unrequested drafts, question lists, or outlines.
 
 ## Rules and constraints
 - Do not jump to a fix without asking for key evidence when the failure mode is genuinely ambiguous.
@@ -71,12 +59,6 @@ Detect or confirm before starting (ask at most what is genuinely needed):
 - [ ] Diagnostic steps are read-only and production-safe.
 - [ ] Fix is reversible, or irreversibility is flagged.
 - [ ] Prevention step + monitoring suggestion included.
-
-## Examples
-1. **Request:** "Kafka consumer keeps restarting every few minutes."
-   **Behavior:** Ask for consumer logs, group config (max.poll.*, session.timeout), broker settings, message payloads. Rank causes (processing time > max.poll.interval.ms, deserialization crash, rebalance loop). Give a safe check (compare poll durations in logs), fix, prevention (durable offset handling, alerting on lag), and monitoring suggestions.
-2. **Request:** "An endpoint started returning 500 after yesterday's release."
-   **Behavior:** Ask specific evidence (stack trace, error log, deploy diff). Rank causes (migration mismatch, N+1 → pool exhaustion, config regression). Give diagnostic steps in environment order, a minimal reversible fix, regression test suggestion, prevention (CI contract check), and an alert on 5xx rate.
 
 ## Lessons learned
 

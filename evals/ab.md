@@ -45,3 +45,12 @@ Across rounds 1-5 the plugin averages about 4 points below plain on a 160-point 
 
 All three are within noise of each other. The per-task SKILL.md files added no measurable quality and cost time and length; the profile/context/Output style layer gave the same quality at lower cost. Not tested: orchestration skills (production-delivery, workflow-adapter, continuous-improvement, skill-health-check) and `/my-skill:setup`.
 
+### Round 7: slim craft skills (v1.11.0, blind 3-way vs lean and plain, out of 160)
+| Arm | Score |
+|---|---|
+| slim (12 craft skills without output contracts/examples/input lists) | 129 |
+| lean | 128 |
+| plain | 126 |
+
+All arms within noise. Slim answers are about 25% shorter than the full plugin's and no worse (full plugin scored 128 in round 6). Slim lost T4 because thesis-helper keeps `[cite]` placeholders by design (it never generates citations); lean and plain supplied real ones.
+

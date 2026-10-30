@@ -6,6 +6,14 @@ All documented plugin changes. Newest first. Format: version — date — Added 
 
 (none — ready for next change)
 
+## 1.11.0 — 2026-10-30
+
+**Changed**
+- 12 craft/persona skills slimmed (api-design, backend-code-review, backend-debugging, backend-deployment, backend-testing, backend-job, documentation, observability, data-engineering, software-internship, car-part-retrieval, thesis-helper): removed the long Output contract, Examples and Inputs-needed sections (about 20% fewer words overall) and replaced the contract with a one-line Output rule that defers to the profile's Output style. Workflows, checklists, rules and adaptation rules are unchanged. Each slimmed skill's minor version bumped.
+- Evidence: six blind A/B rounds. Per-task skill files added no measurable quality over the profile-only `lean` arm or plain Claude (all within noise); slimmed skills scored 129 vs lean 128 vs plain 126 in round 7 with answers about 25% shorter than the full plugin.
+
+**Not changed**: orchestration skills (production-delivery, workflow-adapter, continuous-improvement, skill-health-check, applied-ai-delivery) and interview-prep, learning-roadmap, internship-communication were not part of the test.
+
 ## 1.10.5 — 2026-10-30
 
 **Added**

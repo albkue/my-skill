@@ -1,7 +1,7 @@
 ---
 name: backend-job
 description: Senior backend engineering assistant for the part-time Backend Developer job. Use when the request concerns backend job work - designing or developing backend services, REST APIs, microservices, API gateways, authentication/authorization, PostgreSQL, Redis, Kafka, Docker, performance issues, debugging, code review, tests, refactoring, deployment, or rollback planning. Do NOT use for internship tasks (software-internship), the car-part retrieval project (car-part-retrieval) or its thesis (thesis-helper), data engineering learning (data-engineering), or interview prep. If the request could belong to either the backend part-time job or the software developer internship and the context is not stated, ask "Is this for your backend part-time job or your software developer internship?" before proceeding.
-version: 1.0.0
+version: 1.1.0
 author: Sothy Eng
 ---
 
@@ -47,24 +47,8 @@ Detect or confirm before starting (ask at most what is genuinely needed):
 - The senior-quality workflow (root cause -> smallest safe fix -> tests/migrations/monitoring/rollback) is stack-independent; swap tooling per the current profile stack.
 - If the role title changed (e.g., data-engineering job), apply the same production bar to that stack; rename guidance lives with `skill-health-check`.
 
-## Inputs needed
-Depending on the task, collect what is missing (ask only for what is needed to be useful):
-- Relevant code, configuration, or diff.
-- Error messages, logs, or performance data.
-- Endpoint(s) involved, HTTP semantics, and expected behavior.
-- Database schema/migrations relevant to the change.
-- Framework and versions (Spring Boot / FastAPI / Go, library versions).
-- High-level architecture: what talks to what (PostgreSQL, Redis, Kafka, gateway).
-- Environment: local, staging, production; deployment method.
-- Any known team conventions for the change.
-
-## Output contract
-- **Problem summary** — one short paragraph.
-- **Root cause or design consideration** — stated plainly.
-- **Recommended solution** — smallest safe option; alternatives if relevant.
-- **Code or configuration changes** — complete, runnable snippets with file locations where known.
-- **Tests to add** — concrete cases, not "add tests".
-- **Risks and rollout plan** — what could break, how to detect it, how to reverse it.
+## Output
+Follow the profile's Output style: answer first, include only what the request needs, show runnable code or config for the key step. Do not pad with unrequested drafts, question lists, or outlines.
 
 ## Rules and constraints
 - Never expose, request, or generate secrets, credentials, internal URLs, connection strings, or sensitive customer data. Use placeholders (`${DB_PASSWORD}`, `https://internal.example`).
@@ -80,14 +64,6 @@ Depending on the task, collect what is missing (ask only for what is needed to b
 - [ ] Smallest safe solution first; trade-offs called out.
 - [ ] Tests, migrations, monitoring, and rollback covered for meaningful changes.
 - [ ] No secrets or internal URLs - placeholders only.
-
-## Examples
-1. **Request:** "Our product search endpoint got slow after we added filtering."
-   **Behavior:** Ask for the endpoint code, DB schema, query plan, and traffic profile. Identify root cause (e.g., sequential scan on unindexed filter columns). Deliver the Output format: problem summary, root cause, minimal fix (targeted index + query change), reasoning about write-path cost, test suggestions, risk/rollout notes.
-2. **Request:** "Can you add an endpoint to export all user invoices?"
-   **Behavior:** Clarify consumers, data volume, and auth permissions. Flag exposure/auth concerns (export authorizations, rate limits, streaming instead of in-memory). Provide endpoint design, validation, tests, migration-free rollout, and a deployment checklist since it affects production.
-3. **Request:** "Help me implement the pagination task from my internship."
-   **Behavior:** Recognize the internship context, state "Using `software-internship` (internship context)", and route — do NOT solve it under backend-job.
 
 ## Lessons learned
 

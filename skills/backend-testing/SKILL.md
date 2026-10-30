@@ -1,7 +1,7 @@
 ---
 name: backend-testing
 description: Create practical backend tests. Use when asked to write unit tests, integration tests, API tests, database tests, Kafka tests, contract tests, or regression tests, or to plan what tests a change needs. Use the right framework for the stack (JUnit/Mockito/Testcontainers for Spring, pytest for FastAPI, Go testing). Do NOT use for finding where to focus during a review (backend-code-review) or general implementation help (backend-job / software-internship).
-version: 1.0.0
+version: 1.1.0
 author: Sothy Eng
 ---
 
@@ -42,19 +42,8 @@ Detect or confirm before starting (ask at most what is genuinely needed):
 - Personal/thesis projects: pytest-first, lighter integration setups; ML experiment "tests" assert seeded metric ranges, not exact values.
 - Same suite-shape rule everywhere: happy + validation + failure + edge + concurrency/security.
 
-## Inputs needed
-- The code under test (method, class, endpoint) and its dependencies.
-- Test framework and existing test conventions (JUnit 5 + Mockito, pytest, Go `testing`, Testcontainers?).
-- What the code should do — expected behavior, not implementation details.
-- Which integration points exist (PostgreSQL, Redis, Kafka) and whether the team runs real ones in tests.
-
-## Output contract
-- **Test objective** — what behavior this test suite protects.
-- **Test cases** — table or list, grouped by happy/validation/failure/edge/concurrency/security.
-- **Test code** — complete, runnable test classes/functions.
-- **Mocks/fixtures** — what's faked, how, and why.
-- **Commands to run tests** — local + CI.
-- **Coverage gaps** — what remains untested and the residual risk.
+## Output
+Follow the profile's Output style: answer first, include only what the request needs, show runnable code or config for the key step. Do not pad with unrequested drafts, question lists, or outlines.
 
 ## Rules and constraints
 - Prefer meaningful behavioral tests over chasing a coverage percentage; never generate coverage-farming tests.
@@ -70,12 +59,6 @@ Detect or confirm before starting (ask at most what is genuinely needed):
 - [ ] Tests deterministic, isolated, behavior-named.
 - [ ] Real/fake/mock choice justified per dependency.
 - [ ] Run commands given for local + CI.
-
-## Examples
-1. **Request:** "Write tests for my Spring Boot service method that places an order."
-   **Behavior:** Cases: valid order, invalid quantity, out-of-stock failure, concurrent duplicate request (idempotency), payment-gateway timeout. Unit tests with Mockito for the payment client, integration test with Testcontainers PostgreSQL for persistence. Full output format.
-2. **Request:** "Test the Kafka consumer that updates order status."
-   **Behavior:** Cases: valid event, duplicate event (idempotent no-op), malformed payload → DLQ/retry boundary, out-of-order events. Embedded/Testcontainers Kafka consumer test + a unit test of the handler. Include poison-pill test and the run commands.
 
 ## Lessons learned
 

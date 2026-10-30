@@ -1,7 +1,7 @@
 ---
 name: data-engineering
 description: Help Sothy Eng learn and apply data engineering. Use for data pipelines, ETL/ELT, batch and streaming processing, Kafka, CDC, Debezium, Spark, Airflow, dbt, PostgreSQL replication, data warehouses, lakehouses, data modeling, event-driven architecture, data quality and monitoring, replay/backfill design, and small practical data-engineering projects. Do NOT use for backend-job work (backend-job), thesis writing (thesis-helper), learning roadmaps (learning-roadmap), or interview prep (interview-prep), but this skill pairs well with those for cross-domain learning.
-version: 1.0.0
+version: 1.1.0
 author: Sothy Eng
 ---
 
@@ -45,21 +45,8 @@ Detect or confirm before starting (ask at most what is genuinely needed):
 - Stack anchors on what Sothy actually knows (Postgres/Spring) and cross-pollinates with current projects when useful.
 - Local/free-first always; cloud spend only when the profile justifies it.
 
-## Inputs needed
-- Goal type: learning, real implementation, debugging an existing pipeline, architecture review, or interview prep.
-- Source system(s) and destination(s); volume (rows/day, GB/day); latency requirement (minutes, seconds, daily); load types (append/merge).
-- Current stack and constraints: free-tier/local, cloud budget if any, existing Postgres experience.
-- For debugging: pipeline error, logs, where data stopped flowing.
-
-## Output contract
-- **Goal** — one sentence restating intent.
-- **Architecture diagram** — Mermaid or ASCII.
-- **Data flow** — numbered step-by-step source → storage.
-- **Technology choices and trade-offs** — table with why-this-not-that.
-- **Implementation steps** — ordered, Docker Compose snippets where useful.
-- **Sample code/config** — runnable starting points.
-- **Data-quality and monitoring checks** — freshness, volume anomalies, schema, duplicates, nulls.
-- **Next learning task** — the next small thing to build after this one.
+## Output
+Follow the profile's Output style: answer first, include only what the request needs, show runnable code or config for the key step. Do not pad with unrequested drafts, question lists, or outlines.
 
 ## Rules and constraints
 - Do not recommend expensive or overly complex tools when simple ones work; justify tool additions (e.g., "you don't need Spark under 5 GB").
@@ -76,12 +63,6 @@ Detect or confirm before starting (ask at most what is genuinely needed):
 - [ ] Simple architecture shown before scaled-up version.
 - [ ] Quality checks (freshness/volume/schema/dedupe) defined.
 - [ ] A next hands-on task specified.
-
-## Examples
-1. **Request:** "Teach me Kafka fundamentals — I know Spring Boot consumes topics at work."
-   **Behavior:** Goal = learning; leverage known producer/consumer experience; explain partitions, offsets, keys, consumer groups, delivery semantics with diagrams; propose a hands-on task (produce and consume a small test topic with console tools); output format applied; next learning task = Dockerized broker + small Python producer.
-2. **Request:** "Create a beginner-friendly Kafka, CDC, and warehouse project to analyze car-part search events."
-   **Behavior:** Design: Postgres source + Debezium → Kafka topic → simple sink + dbt models → warehouse tables (daily searches, top categories); Docker Compose setup; quality checks (row counts, freshness, dedupe); 4-step build plan with milestones; Mermaid diagram; notes on CDC quirks; next task = add Airflow orchestration.
 
 ## Lessons learned
 

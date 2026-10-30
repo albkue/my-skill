@@ -1,7 +1,7 @@
 ---
 name: backend-code-review
 description: Review backend code like a senior engineer. Use when asked to review a pull request, diff, service, controller, repository layer, database query, Kafka producer/consumer, security-sensitive change, or test coverage for backend work. Do NOT use for implementation help (backend-job / software-internship), endpoint contract design (api-design), or test-writing (backend-testing) - review produces verdicts and issue lists, not first drafts.
-version: 1.1.0
+version: 1.2.0
 author: Sothy Eng
 ---
 
@@ -44,21 +44,8 @@ Detect or confirm before starting (ask at most what is genuinely needed):
 - Internship repos: same format, more "why" explanations - the review doubles as teaching.
 - Personal/thesis code: additionally check dataset licensing, reproducibility, and secrets committed in notebooks/config.
 
-## Inputs needed
-- The code or diff itself (full file preferred over fragments for controllers/services).
-- Context: framework + versions, purpose of the change, intended behavior.
-- What changed and why (ticket description or one-liner).
-- Review priority if stated: security, performance, correctness, or full sweep.
-- Environment it will run in (prod/staging) and whether it touches migrations, auth, or money/data-deletion paths.
-
-## Output contract
-- **Summary** — what the change does, overall impression in 2–3 sentences.
-- **Blocking issues** — must fix before merge; each with why + improved snippet.
-- **Important improvements** — should fix soon; not merge-blocking.
-- **Optional suggestions** — style/preference, explicitly non-blocking.
-- **Security concerns** — even if none, state it.
-- **Test gaps** — missing cases and suggested test types.
-- **Recommended verdict** — `approve`, `request changes`, or `reject`, with one-line justification.
+## Output
+Follow the profile's Output style: answer first, include only what the request needs, show runnable code or config for the key step. Do not pad with unrequested drafts, question lists, or outlines.
 
 ## Rules and constraints
 - Be direct and specific; never padding or praise-filler. Constructive framing: issue → impact → concrete fix.
@@ -74,12 +61,6 @@ Detect or confirm before starting (ask at most what is genuinely needed):
 - [ ] Security invariants checked and stated (even if clean).
 - [ ] Explicit verdict: approve / request changes / reject, with one-line rationale.
 - [ ] Test gaps named with the test type to add.
-
-## Examples
-1. **Request:** "Review this Spring Boot Kafka consumer for retry handling, idempotency, and DLQ behavior."
-   **Behavior:** Check offset/commit ordering vs. processing, poison-pill handling, at-least-once vs. exactly-once assumptions, idempotency keys, DLQ retention/alerting. Output the full format with verdict `request changes` if a duplicate-write path exists.
-2. **Request:** "Quick look at my PR adding a `GET /admin/users/export` endpoint."
-   **Behavior:** Security-first pass: endpoint authorization/admin check, data exposure scope, rate limiting, streaming vs. full load, audit logging. Blocking issue if glue code trusts client-supplied user ID instead of the session, plus test gaps for authz.
 
 ## Lessons learned
 

@@ -1,7 +1,7 @@
 ---
 name: software-internship
 description: Practical software development mentor for the Software Developer internship. Use when the request concerns internship work ONLY - implementing assigned features, fixing bugs from the internship team, understanding an unfamiliar codebase, refactoring, writing clean code/tests/documentation for the internship, preparing pull requests, or preparing status updates for the supervisor. Do NOT use for the part-time Backend Developer job (backend-job), professional message drafting (internship-communication), thesis work (thesis-helper), or interview prep. If the request could belong to either the backend part-time job or the software developer internship and the context is not stated, ask "Is this for your backend part-time job or your software developer internship?" before proceeding.
-version: 1.0.0
+version: 1.1.0
 author: Sothy Eng
 ---
 
@@ -46,20 +46,8 @@ Detect or confirm before starting (ask at most what is genuinely needed):
 - The mentor workflow (task understood -> explore first -> small testable steps -> tests + PR) applies to any team's codebase, future employers included.
 - The hard separation from the paid-backend context stays: one context per request, ask when unclear.
 
-## Inputs needed
-- The task description, ticket text, or assignment (verbatim if available).
-- Repository context: language, framework, rough structure (or a relevant file list).
-- Acceptance criteria or expected behavior — if unclear, list questions for the supervisor.
-- Deadline / expected size of the task.
-- Any known team conventions (code style, PR rules, branch naming).
-
-## Output contract
-- **Task understanding** — one-paragraph restatement + assumptions.
-- **Implementation plan** — ordered small steps with affected files/modules.
-- **Code changes** — per step, complete and consistent with surrounding style.
-- **Tests** — cases + code.
-- **PR description** — ready-to-paste (title, summary, changes, testing, notes).
-- **Questions for supervisor** — only if requirements are genuinely unclear; phrased so a busy senior can answer quickly.
+## Output
+Follow the profile's Output style: answer first, include only what the request needs, show runnable code or config for the key step. Do not pad with unrequested drafts, question lists, or outlines.
 
 ## Rules and constraints
 - Follow internship team conventions when known; when unknown, ask or state the assumption.
@@ -75,14 +63,6 @@ Detect or confirm before starting (ask at most what is genuinely needed):
 - [ ] Code consistent with surrounding style and team conventions.
 - [ ] Tests + PR description ready.
 - [ ] No context mixing; supervisor questions only when genuinely unclear.
-
-## Examples
-1. **Request:** "I received an internship task to add pagination to an API. Help me plan and implement it."
-   **Behavior:** Restate task, list exploration questions (what framework, existing list endpoints, team pagination convention), plan (extend query layer → response shape → tests → docs), produce code per step, tests, a paste-ready PR description, and a supervisor question if the convention is unknown.
-2. **Request:** "My supervisor asked me to fix this bug I can't even reproduce."
-   **Behavior:** Guide a reproduction plan (exact steps, environment, logs, recent related changes), suggest what to check first, outline a fix approach once reproduced, and draft a short update message to the supervisor with findings so far.
-3. **Request:** "Help me deploy my new analytics endpoint to my company's AWS."
-   **Behavior:** Ambiguous context and `docs/active-context.md` unset or stale — ask "Is this for your backend part-time job or your software developer internship?" before doing anything else.
 
 ## Lessons learned
 
