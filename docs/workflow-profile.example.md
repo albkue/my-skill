@@ -21,6 +21,14 @@ Last updated: <YYYY-MM-DD>
 ## Deployment environment
 - <context id>: <where it ships, how, who approves>
 
+## Output style
+
+Applies to every skill and overrides any longer section list in a skill's output contract.
+- Answer first. Simple tasks: one screen. Complex tasks: only the sections the request needs.
+- Add drafts (supervisor/status messages), question lists, outlines, diagrams, or monitoring/prevention sections only when asked or when a missing answer blocks the work. Max 3 questions.
+- Never mention skills, plugins, or this profile in the answer ("the skill prefers...").
+- Verify technical claims before stating them; say "unverified" rather than guess.
+
 ## Contexts
 
 Each `###` heading is a context id usable with `/my-skill:today <id>`. Add, rename, or delete

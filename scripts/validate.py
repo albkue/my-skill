@@ -123,6 +123,10 @@ else:
             if name not in skills:
                 err(f"transitions: unknown my-skill skill {name!r}")
 
+# --- output style rule
+if "## Output style" not in (ROOT / "docs/workflow-profile.md").read_text(encoding="utf-8"):
+    err("workflow-profile.md: missing '## Output style' section")
+
 # --- AGENTS.md routing + version
 agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
 for n in skills:

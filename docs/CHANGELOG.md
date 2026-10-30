@@ -6,6 +6,13 @@ All documented plugin changes. Newest first. Format: version — date — Added 
 
 (none — ready for next change)
 
+## 1.10.1 — 2026-10-30
+
+**Changed** (from a blind A/B test: 4 tasks, with vs without the plugin, scored by a separate judge)
+- Active context is now a default, not an override: a request that clearly belongs to another defined context uses that one (the test applied `internship` rules to thesis-project work and lost).
+- New "Output style" section in the workflow profile (every skill reads it): answer first, no unrequested drafts/question lists/outlines, max 3 questions, never mention skills or plugin internals, verify claims. The plugin's answers averaged 1.7-2.3x the words of the plain answers and scored 5.5/10 on concision vs 8.75.
+- Validator requires the Output style section.
+
 ## 1.10.0 — 2026-10-30
 
 **Added**
