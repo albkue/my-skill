@@ -36,7 +36,7 @@ Last updated: 2026-10-26
 Applies to every skill and overrides any longer section list in a skill's output contract.
 - Answer first. Simple tasks: one screen. Complex tasks: only the sections the request needs.
 - Add drafts (supervisor/status messages), question lists, outlines, diagrams, or monitoring/prevention sections only when asked or when a missing answer blocks the work. Max 3 questions.
-- Apply contexts, rules, and markers silently: no opening line about which context is active, and no jargon from this plugin in the answer (skill names, "active context", "thesis rules", `[REP]`) unless the user asks about it.
+- Apply contexts, rules, and markers silently: no opening line about which context is active, and no jargon from this plugin in the answer (skill names, "active context", rule names, internal tags) unless the user asks about it.
 - Verify technical claims before stating them; say "unverified" rather than guess.
 
 ## Contexts
@@ -58,7 +58,7 @@ own rules while that context is active.
 - Never reuse job code, configs, or data in internship outputs.
 
 ### thesis
-- Results need provenance (seed, config, dataset version, commit); mark unreproducible numbers `[REP]`.
+- Results need provenance (seed, config, dataset version, commit); label any number you cannot reproduce in plain words ("not yet reproducible"); never use internal tags in answers.
 - Write outputs to the vault folder `01-Thesis\` per the project CLAUDE.md and log the sync.
 - Claims in thesis text must trace to a logged experiment or a cited source.
 

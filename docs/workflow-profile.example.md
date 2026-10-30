@@ -26,7 +26,7 @@ Last updated: <YYYY-MM-DD>
 Applies to every skill and overrides any longer section list in a skill's output contract.
 - Answer first. Simple tasks: one screen. Complex tasks: only the sections the request needs.
 - Add drafts (supervisor/status messages), question lists, outlines, diagrams, or monitoring/prevention sections only when asked or when a missing answer blocks the work. Max 3 questions.
-- Apply contexts, rules, and markers silently: no opening line about which context is active, and no jargon from this plugin in the answer (skill names, "active context", "thesis rules", `[REP]`) unless the user asks about it.
+- Apply contexts, rules, and markers silently: no opening line about which context is active, and no jargon from this plugin in the answer (skill names, "active context", rule names, internal tags) unless the user asks about it.
 - Verify technical claims before stating them; say "unverified" rather than guess.
 
 ## Contexts

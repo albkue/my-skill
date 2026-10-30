@@ -6,6 +6,14 @@ All documented plugin changes. Newest first. Format: version — date — Added 
 
 (none — ready for next change)
 
+## 1.10.3 — 2026-10-30
+
+**Changed** (from round 3: T2 re-run with 1.10.2, judged blind against plain: plain 8.0 vs plugin 7.5)
+- The internal tag `[REP]` kept leaking into answers because the thesis rule itself named it. The rule now says to label unreproducible numbers in plain words; the Output style no longer lists the tag.
+- `api-design` pipeline-flow rule capped at a compact numbered list; the 1.10.2 version made the T2 answer 1082 words (plain: 625).
+
+**Known**: T2 still ties or trails plain on concision; fit and thesis reproducibility fields are where the plugin leads.
+
 ## 1.10.2 — 2026-10-30
 
 **Changed** (from round 2 of the blind A/B test)
