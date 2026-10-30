@@ -35,3 +35,13 @@ any opening line about which context is assumed. Verdict per task: A / B / same.
 | 2026-10-30 | 1.10.5 | 129 | 136 | round 5 with a fresh plain sample; no jargon leaks; plugin tied T1, trailed T2-T4 by 1-4 |
 
 Across rounds 1-5 the plugin averages about 4 points below plain on a 160-point scale, inside noise but never clearly ahead. Next experiment: add a third arm, `lean` (profile + active context + Output style only, no SKILL.md) to see whether the per-task skill files add anything.
+
+### Round 6: three arms (v1.10.5, same 4 tasks, blind 3-way judge, out of 160)
+| Arm | Score | Avg words | Avg time |
+|---|---|---|---|
+| lean (profile + context + Output style, no SKILL.md) | 131 | ~450 | 13-22s |
+| plain (no plugin) | 130 | ~570 | 10-22s |
+| full plugin (adds SKILL.md per task) | 128 | ~720 | 25-31s |
+
+All three are within noise of each other. The per-task SKILL.md files added no measurable quality and cost time and length; the profile/context/Output style layer gave the same quality at lower cost. Not tested: orchestration skills (production-delivery, workflow-adapter, continuous-improvement, skill-health-check) and `/my-skill:setup`.
+
