@@ -6,6 +6,15 @@ All documented plugin changes. Newest first. Format: version — date — Added 
 
 (none — ready for next change)
 
+## 1.10.5 — 2026-10-30
+
+**Added**
+- `evals/ab.md` — the reusable blind A/B method (plugin vs plain Claude): 4 tasks, rubric, anonymize-and-judge procedure, and a results log.
+- Six real lessons in `docs/lessons-learned.md`, taken from the A/B rounds.
+
+**Changed**
+- Output style: show runnable code/config for the key step of a fix or design (round 4: the plugin's T2 answer had no code, the plain one did).
+
 ## 1.10.4 — 2026-10-30
 
 **Changed** (round 4, 4 tasks, blind judge: plugin 128 vs plain 132; plugin won T4, trailed by 1-2 points on T1-T3)

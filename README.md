@@ -45,6 +45,7 @@ my_skill/
 ├── skills/<skill-name>/SKILL.md # one skill per folder
 ├── hooks/hooks.json            # PostToolUse hook: logs which skills fire to docs/usage-log.md
 ├── scripts/validate.py          # plugin validator (run before every commit; CI runs it too)
+├── evals/ab.md                 # blind A/B method + results log (plugin vs plain Claude)
 ├── evals/transitions.json      # role-change scenarios for testing workflow-adapter
 ├── evals/triggers.json         # should / should-not trigger prompts per skill
 ├── templates/                   # SKILL.md scaffold + worked-example template (copy, don't edit in place)

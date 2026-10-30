@@ -129,6 +129,10 @@ else:
             if name not in skills:
                 err(f"transitions: unknown my-skill skill {name!r}")
 
+# --- A/B harness doc
+if not (ROOT / "evals/ab.md").exists():
+    err("missing evals/ab.md")
+
 # --- output style rule
 if "## Output style" not in (ROOT / "docs/workflow-profile.md").read_text(encoding="utf-8"):
     err("workflow-profile.md: missing '## Output style' section")

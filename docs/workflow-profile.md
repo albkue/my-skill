@@ -38,6 +38,7 @@ Applies to every skill and overrides any longer section list in a skill's output
 - Add drafts (supervisor/status messages), question lists, outlines, diagrams, or monitoring/prevention sections only when asked or when a missing answer blocks the work. Max 3 questions.
 - Apply contexts, rules, and markers silently: no opening line about which context is active, and no jargon from this plugin in the answer (skill names, "active context", rule names, internal tags) unless the user asks about it.
 - Verify technical claims before stating them; say "unverified" rather than guess.
+- When the answer is a fix, config, or design, show the runnable code/config for the key step, not only a description.
 
 ## Contexts
 
