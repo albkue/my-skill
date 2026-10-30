@@ -6,6 +6,13 @@ All documented plugin changes. Newest first. Format: version — date — Added 
 
 (none — ready for next change)
 
+## 1.10.4 — 2026-10-30
+
+**Changed** (round 4, 4 tasks, blind judge: plugin 128 vs plain 132; plugin won T4, trailed by 1-2 points on T1-T3)
+- `backend-code-review` hand-off is now a plain-words one-line offer; the old text made the answer say "route the fixes through the testing or implementation skills" (the only jargon leak in round 4).
+
+**Test summary across 4 rounds** (plugin vs plain, out of 160): 121 vs 128 -> 131 vs 130 -> (T2 only) 7.5 vs 8.0 -> 128 vs 132. Results sit within single-run noise (about +/-5); no reliable quality advantage was measured. Plugin answers cost about 25-50% more time and 1.0-1.4x the words. The measured benefit is fit to context (internship framing, thesis reproducibility fields, pgvector instead of Qdrant), not raw correctness.
+
 ## 1.10.3 — 2026-10-30
 
 **Changed** (from round 3: T2 re-run with 1.10.2, judged blind against plain: plain 8.0 vs plugin 7.5)

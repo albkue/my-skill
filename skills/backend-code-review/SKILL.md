@@ -36,7 +36,7 @@ Detect or confirm before starting (ask at most what is genuinely needed):
 6. Explicitly check security invariants: authz on every endpoint, input validation, injection risks, secrets in code/logs, unsafe deserialization, missing rate limits on expensive endpoints.
 7. Identify test gaps: what is untested, what test type fits (unit/integration/contract — name it).
 8. Summarize with an explicit verdict.
-9. End with the handoff: for `request changes`, offer to route the fixes through `backend-testing` (missing tests) or the implementation skill for the correct context (`backend-job` / `software-internship`) — but do not start rewriting the code under this skill.
+9. End with a one-line offer in plain words ("want me to write the missing tests or the fixes?") — never name skills or plugins in the answer. Internally route to `backend-testing` (missing tests) or the implementation skill for the correct context (`backend-job` / `software-internship`) only if the user accepts; do not start rewriting the code under this skill.
 
 ## Adaptation rules
 
