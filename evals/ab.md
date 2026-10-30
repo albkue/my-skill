@@ -31,3 +31,7 @@ any opening line about which context is assumed. Verdict per task: A / B / same.
 | 2026-10-30 | 1.10.0 | 121 | 128 | answers 1.7-2.3x longer; internship rules wrongly applied to thesis task |
 | 2026-10-30 | 1.10.1 | 131 | 130 | context override + Output style added |
 | 2026-10-30 | 1.10.3 | 128 | 132 | within noise; plugin leads on fit, not correctness |
+| 2026-10-30 | 1.10.4 | 128 | 132 | round 4; plugin led only T4 |
+| 2026-10-30 | 1.10.5 | 129 | 136 | round 5 with a fresh plain sample; no jargon leaks; plugin tied T1, trailed T2-T4 by 1-4 |
+
+Across rounds 1-5 the plugin averages about 4 points below plain on a 160-point scale, inside noise but never clearly ahead. Next experiment: add a third arm, `lean` (profile + active context + Output style only, no SKILL.md) to see whether the per-task skill files add anything.
