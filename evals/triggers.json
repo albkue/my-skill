@@ -135,6 +135,23 @@
       }
     ]
   },
+  "claim-ledger": {
+    "should": [
+      "Check chapter 4 for numbers I can't back up",
+      "Add my new mAP result to the claims ledger",
+      "Which results in my thesis can I defend, and prepare examiner questions"
+    ],
+    "should_not": [
+      {
+        "prompt": "Rewrite my methodology section so it flows better",
+        "route": "thesis-helper"
+      },
+      {
+        "prompt": "Run the baseline again and package the evaluation report",
+        "route": "applied-ai-delivery"
+      }
+    ]
+  },
   "continuous-improvement": {
     "should": [
       "Review how my-skill handled my last task",
@@ -319,6 +336,40 @@
       {
         "prompt": "Mock interview me on my project",
         "route": "interview-prep"
+      }
+    ]
+  },
+  "weekly-review": {
+    "should": [
+      "Do my weekly review",
+      "What did I actually get done this week across job, internship and thesis?",
+      "Plan next week based on my commits and vault tasks"
+    ],
+    "should_not": [
+      {
+        "prompt": "Write my standup message for the supervisor",
+        "route": "internship-communication"
+      },
+      {
+        "prompt": "Make me a 4-week study plan for dbt",
+        "route": "learning-roadmap"
+      }
+    ]
+  },
+  "work-cycle": {
+    "should": [
+      "Start this ticket: add a status filter to the orders list endpoint",
+      "How should I tackle this task, and can I split it across agents?",
+      "Resume where I left off on the payment retry ticket"
+    ],
+    "should_not": [
+      {
+        "prompt": "Ship the search API to production and validate it for 48 hours",
+        "route": "production-delivery"
+      },
+      {
+        "prompt": "Review this PR diff for blocking issues",
+        "route": "backend-code-review"
       }
     ]
   },

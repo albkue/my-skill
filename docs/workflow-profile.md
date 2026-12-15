@@ -6,7 +6,7 @@
 > changes — the plugin adapts from this file, so keeping it current is the whole mechanism.
 > Last full review: `/my-skill:skill-health-check`.
 
-Last updated: 2026-10-26
+Last updated: 2026-12-15
 
 ## Current roles
 - Backend Developer (part-time job)
@@ -52,11 +52,13 @@ own rules while that context is active.
 - Paid production system: no deploy, migration, destructive SQL, or config change without an explicit rollback plan and a confirmation step.
 - Never paste secrets, internal URLs, or customer data into outputs, docs, or the vault.
 - Reviews and tests are required before any "ready to ship" claim.
+- Subagents: read-only by default; a subagent that writes, commits, or pushes needs an explicit yes. Briefs contain no secrets or internal URLs.
 
 ### internship
 - Unknown conventions or requirements become a question for the supervisor, not a guess.
 - Keep work scoped to the assigned ticket; draft the supervisor update alongside the work.
 - Never reuse job code, configs, or data in internship outputs.
+- Subagents: never pass job material into their briefs; read-only by default, writes need an explicit yes.
 
 ### thesis
 - Results need provenance (seed, config, dataset version, commit); label any number you cannot reproduce in plain words ("not yet reproducible"); never use internal tags in answers.
@@ -65,6 +67,27 @@ own rules while that context is active.
 
 ### learning
 - Teach before building; small runnable examples; no production-safety ceremony.
+
+## Working habits
+
+Inferred from your repo, lessons and A/B results, not stated by you: correct anything wrong and `work-cycle` follows the corrected version.
+- You want short, answer-first replies without plugin jargon.
+- Job and internship stay strictly separate; mixing them is the failure you guard against.
+- You approve before anything outward-facing (deploy, push, message) and before the plugin edits itself.
+- You decide by measured evidence (blind A/B rounds), so claims need proof, not confidence.
+- You track process and tasks in the Obsidian vault and keep commits small with `feat:` / `fix:` style messages.
+- You work part-time across three contexts, so sessions are short and resumable notes matter.
+
+## Weekly review sources
+
+Read by `weekly-review`. One row per context; vault root is `C:\Documents\Obsidian\Sothy Knowledge`.
+
+| Context | Git repo | Vault folder |
+|---|---|---|
+| job | `C:\Users\HP Omen 16\.vscode\admin_api` | `admin_api\` |
+| internship | [add repo path] | [add vault folder] |
+| thesis | `C:\Users\HP Omen 16\.vscode\car_search` | `01-Thesis\` |
+| learning | (none) | [add vault folder] |
 
 ## Current priorities
 1. Final-year project: build + evaluate the retrieval pipeline, write the thesis.

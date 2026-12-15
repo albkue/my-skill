@@ -7,7 +7,7 @@ into changelog entries only when they earn their place. Suggestions welcome via 
 ## Next
 
 - Vault auto-sync: thesis/job skills write notes to `01-Thesis\` / `admin_api\` and log the sync
-- `/my-skill:weekly`: git logs + vault tasks → standup draft, thesis progress, next-week priorities
+- Run `/my-skill:weekly` for 2 weeks, log misses in `lessons-learned.md`, then tune `weekly-review`
 - Run the `evals/transitions.json` scenarios live and record where `workflow-adapter` misses
 - Log real-usage lessons in `lessons-learned.md` for 1-2 weeks before changing skills
 - Run the `evals/triggers.json` prompts through a live session and record misses

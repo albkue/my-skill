@@ -21,6 +21,14 @@ Last updated: <YYYY-MM-DD>
 ## Deployment environment
 - <context id>: <where it ships, how, who approves>
 
+## Weekly review sources
+
+Read by `weekly-review`: one row per context.
+
+| Context | Git repo | Vault folder |
+|---|---|---|
+| <context id> | <path to repo> | <notes folder> |
+
 ## Output style
 
 Applies to every skill and overrides any longer section list in a skill's output contract.

@@ -1,10 +1,10 @@
 # AGENTS.md
 
 You are working with the **my_skill** plugin — a self-improving personal engineering
-workflow plugin (20 skills, 10 slash commands) originally built for Claude Code, but
+workflow plugin (23 skills, 15 slash commands) originally built for Claude Code, but
 usable by any agent that can read markdown files.
 
-Version: 1.11.0 · License: MIT · Author: Sothy Eng ([albkue](https://github.com/albkue))
+Version: 1.14.0 · License: MIT · Author: Sothy Eng ([albkue](https://github.com/albkue))
 
 ## Universal rule: read the workflow profile first
 
@@ -45,12 +45,15 @@ plain markdown.
 | Post-ship monitoring: logs, metrics, SLOs, runbooks, alert design | `observability` |
 | Writing READMEs, ADRs, API docs, setup guides grounded in real code | `documentation` |
 | Delivering a feature with tests and review or end-to-end "ship X" | `production-delivery` |
-| ML/CV experiment → usable, defensible artifact (provenance, `[REP]` labels) | `applied-ai-delivery` |
+| ML/CV experiment → usable, defensible artifact (provenance, plain-words labels for unreproducible numbers) | `applied-ai-delivery` |
 | Car-part image retrieval thesis: YOLOv8, CLIP, FAISS/HNSW, CBIR pipeline design + code | `car-part-retrieval` |
 | Structuring, drafting, editing the thesis document itself | `thesis-helper` |
 | Kafka, CDC, Debezium, Airflow, dbt, warehouses, lakehouses (as a learning domain) | `data-engineering` |
 | Weekly/monthly study plans, milestones, small projects, what to learn next | `learning-roadmap` |
 | Mock interviews, STAR practice, resume/portfolio feedback, technical Q&A | `interview-prep` |
+| Any job/internship ticket as one cycle: scope, plan, delegate to subagents, build, verify, hand off | `work-cycle` |
+| Thesis claim ledger: audit chapters for orphan/stale/unverified claims, defense questions | `claim-ledger` |
+| Weekly review from git history + vault notes, per context, next-week priorities | `weekly-review` |
 | Read-only plugin quality audit (0–10 scores, overlap, vague triggers) | `skill-health-check` |
 | Professional messages to the internship team: standups, blockers, PR notes | `internship-communication` |
 | Retros / feedback → SKILL.md edits (gated self-improvement) | `continuous-improvement` |

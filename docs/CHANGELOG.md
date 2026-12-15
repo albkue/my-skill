@@ -6,6 +6,32 @@ All documented plugin changes. Newest first. Format: version — date — Added 
 
 (none — ready for next change)
 
+## 1.14.0 — 2026-12-15
+
+**Added**
+- `work-cycle` skill and `/my-skill:work` command: one cycle for every job or internship ticket (context, resume check, intake, understand, plan, delegate, build, verify, hand off). The active context's rules set the gates, so job and internship share one workflow instead of two.
+- `references/delegation-playbook.md`: which my-skill skill, installed skill or subagent handles each step, a standalone brief template, and limits (read-only by default, max 3 subagents, one writer per file set, claims verified against the diff).
+- "Working habits" section in the profile (inferred from repo evidence; marked for correction) and subagent rules in the `job` and `internship` contexts.
+
+## 1.13.0 — 2026-12-15
+
+**Added**
+- `claim-ledger` skill and `/my-skill:claims` command: a thesis claim ledger (`<vault>\claims.md`) with one row per claim or number, its evidence (run, commit, seed, dataset version, or citation) and status. Audit mode finds orphan, stale, mismatched and unverified claims in a chapter; defense mode turns verified rows into examiner questions and flags gaps. Never marks a row verified without checking evidence in-session; writes only on approval.
+- Trigger evals for `claim-ledger`.
+
+## 1.12.0 — 2026-12-15
+
+**Added**
+- `weekly-review` skill and `/my-skill:weekly` command: reads git history and vault notes per context, reports shipped / in progress / stalled with commit or note evidence, ranks at most 3 priorities per context for next week. Read-only; vault note written only on approval.
+- "Weekly review sources" section in `docs/workflow-profile.md` (and the example): context to repo to vault folder.
+- Trigger evals for `weekly-review`.
+
+**Changed**
+- Profile `Last updated` refreshed to 2026-12-15; `docs/active-context.md` reset to `unset` (the October `internship` value was stale).
+- `AGENTS.md` counts fixed (21 skills, 13 commands) and the leaked `[REP]` tag removed from the routing index.
+
+**Migration notes**: fill the `[add ...]` rows in "Weekly review sources" (internship repo, vault folders) before the first `/my-skill:weekly`.
+
 ## 1.11.0 — 2026-10-30
 
 **Changed**

@@ -6,5 +6,5 @@
 > to asking only when the request is ambiguous. If a request clearly belongs to another
 > defined context, that context wins for that request (the active one is a default).
 
-Current: internship
-Set on: 2026-10-30
+Current: unset
+Set on: 2026-12-15

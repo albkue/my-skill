@@ -89,12 +89,15 @@ my_skill/
 | `production-delivery` | Orchestrates one deliverable from idea to verified production: phase gates, delegated craft skills, +1h/+24h/+48h validation, closure retro. |
 | `continuous-improvement` | Plugin self-improvement loop: retros, feedback into SKILL.md edits, changelog, lessons. |
 | `skill-health-check` | Read-only inventory audit: freshness, overlap, vague triggers, ranked recommendations. |
+| `work-cycle` | One cycle for every job or internship ticket: scope, plan, subagent delegation, build, verify, hand off; the active context sets the gates. |
+| `claim-ledger` | Thesis claim ledger: every number or claim tied to evidence; audits chapters for orphan, stale, or unverified claims; defense questions from verified rows. |
+| `weekly-review` | Evidence-based weekly review: git history + vault notes per context, shipped/stalled, top 3 priorities for next week. |
 
 ## Works with any agent, not just Claude Code
 
 The skills are plain markdown — the only agent-specific part is *discovery*. So the plugin ships a universal entry point:
 
-- **[`AGENTS.md`](AGENTS.md)** (root): read automatically by agents following the [AGENTS.md convention](https://agents.md) — OpenAI Codex, Gemini CLI, Cursor, Zed, OpenCode, and others. It contains the profile-first rule, a trigger → skill routing index for all 20 skills, and the improvement-loop rules.
+- **[`AGENTS.md`](AGENTS.md)** (root): read automatically by agents following the [AGENTS.md convention](https://agents.md) — OpenAI Codex, Gemini CLI, Cursor, Zed, OpenCode, and others. It contains the profile-first rule, a trigger → skill routing index for all 23 skills, and the improvement-loop rules.
 - **Claude Code**: native discovery via `.claude-plugin/plugin.json` + `skills/*/SKILL.md` frontmatter and `/my-skill:*` commands.
 - **Any other agent** (or no agent): the files are self-contained — point your agent at the catalog table in this README and let it read the matching `skills/<name>/SKILL.md`.
 
@@ -158,6 +161,9 @@ Slash commands are the manual entry points. The plugin namespace is **`my_skill`
 | `/my-skill:workflow-adapter` | `workflow-adapter` | "My workflow changed", "update my workflow profile" — drift reconciliation |
 | `/my-skill:continuous-improvement` | `continuous-improvement` | "Review my last task", "improve skill X", "my workflow changed", monthly report |
 | `/my-skill:skill-health-check` | `skill-health-check` | Inventory audit with ranked recommendations |
+| `/my-skill:work` | `work-cycle` | Start or resume a ticket; plan, delegate to subagents, verify, hand off |
+| `/my-skill:claims` | `claim-ledger` | Add a result, audit a chapter for unsupported claims, prep defense questions |
+| `/my-skill:weekly` | `weekly-review` | "What did I get done this week?" from git + vault, per context, with next-week priorities |
 
 ### Example commands
 
